@@ -23,28 +23,29 @@
     Secure international payment. Large payments may require verification.
   </p>
 
-<script>
-  // Get URL parameters
-  const params = new URLSearchParams(window.location.search);
-  const item = params.get("item") || "Item";
-  const amount = params.get("amount") || 10;
+  <script>
+    // Get URL parameters
+    const params = new URLSearchParams(window.location.search);
+    const item = params.get("item") || "Item";
+const amount = params.get("amount") || 10;
 
-  // Display details
-  document.getElementById("title").innerText = "Pay for " + item;
-  document.getElementById("itemText").innerText = "Item: " + item;
-  document.getElementById("amount").value = amount;
+    // Display details
+    document.getElementById("title").innerText = "Pay for " + item;
+    document.getElementById("itemText").innerText = "Item: " + item;
+    document.getElementById("amount").value = amount;
 
-  function pay() {
-    new RampInstantSDK({
-      hostAppName: "YourAppName",
-      hostApiKey: "YOUR_SANDBOX_API_KEY",
-      userAddress: "YOUR_WALLET_ADDRESS",
-      fiatValue: amount,
-      fiatCurrency: "USD",
-      defaultAsset: "USDT"
-    }).show();
-  }
-</script>
+    function pay() {
+      new RampInstantSDK({
+        hostAppName: "YourAppName",
+        hostApiKey: "YOUR_SANDBOX_API_KEY",
+        userAddress: "YOUR_WALLET_ADDRESS",
+        swapAmount: amount,
+        fiatCurrency: "USD",
+        defaultAsset: "USDT",
+        redirectUrl: "https://payment-pages.vercel.app/success.html"
+      }).show();
+    }
+  </script>
 
 </body>
 </html>
