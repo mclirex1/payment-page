@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pay Securely</title>
+  <script src="https://cdn.ramp.network/ramp-instant-sdk.js"></script>
+</head>
+
+<body style="font-family: Arial; text-align:center; margin-top:50px;">
+
+  <h2 id="title">Payment</h2>
+  <p id="itemText"></p>
+
+  <p><strong>Amount (USD)</strong></p>
+  <input id="amount" type="number" readonly />
+
+  <br><br>
+
+  <button onclick="pay()" style="padding:15px 30px;font-size:16px;cursor:pointer;">
+    Pay with Card / Apple Pay
+  </button>
+
+  <p style="font-size:12px;color:gray;margin-top:20px;">
+    Secure international payment. Large payments may require verification.
+  </p>
+
+<script>
+  // Get URL parameters
+  const params = new URLSearchParams(window.location.search);
+  const item = params.get("item") || "Item";
+  const amount = params.get("amount") || 10;
+
+  // Display details
+  document.getElementById("title").innerText = "Pay for " + item;
+  document.getElementById("itemText").innerText = "Item: " + item;
+  document.getElementById("amount").value = amount;
+
+  function pay() {
+    new RampInstantSDK({
+      hostAppName: "YourAppName",
+      hostApiKey: "YOUR_SANDBOX_API_KEY",
+      userAddress: "YOUR_WALLET_ADDRESS",
+      fiatValue: amount,
+      fiatCurrency: "USD",
+      defaultAsset: "USDT"
+    }).show();
+  }
+</script>
+
+</body>
+</html>
